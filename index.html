@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天天小開心</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =========================
+         第一頁：筆記本封面
+    ========================== -->
+   
+<section id="page1" class="page active">
+
+    <div class="design page1-design">
+
+        <!-- 筆記本完整背景 -->
+        <img
+            src="images/bg01.png"
+            class="background"
+            alt=""
+        >
+
+        <!-- 雲朵：完整畫布透明 PNG -->
+        <img
+            src="images/cloud.png"
+            class="page1-overlay cloud"
+            alt=""
+        >
+
+        <!-- 太陽：完整畫布透明 PNG -->
+        <img
+            src="images/sun.png"
+            class="page1-overlay sun"
+            alt=""
+
+
+        <!-- NEXT：完整畫布透明 PNG -->
+        <img
+            src="images/next.png"
+            class="page1-overlay next-image"
+            alt=""
+        >
+
+        <!-- NEXT 點擊區域，不顯示任何文字 -->
+        <button
+            id="nextButton"
+            class="next-button"
+            type="button"
+            aria-label="Next"
+        ></button>
+
+    </div>
+
+</section>
+
+
+    <!-- =========================
+         第二頁：抽取小確幸
+    ========================== -->
+    
+
+<section id="page2" class="page">
+
+    <div class="design page2-design">
+
+        <img
+            src="images/bg02.png"
+            class="background"
+            alt=""
+        >
+
+        <div
+            id="slotText"
+            class="slot-text"
+        >
+            今天會發生一件小小的好事
+        </div>
+
+        <img
+            src="images/click.png"
+            class="click-image"
+            alt=""
+        >
+
+        <button
+            id="stopButton"
+            class="stop-button"
+            type="button"
+            aria-label="Stop"
+        ></button>
+
+    </div>
+
+</section>
+
+
+    
+<!-- =========================
+     第三頁：今日小日記
+========================== -->
+<section id="page3" class="page">
+
+    <div class="page3-wrapper">
+
+        <div
+            id="shareCard"
+            class="design page3-design"
+        >
+
+            <!-- 背景 -->
+            <img
+                src="images/bg03.png"
+                class="background"
+                alt=""
+            >
+
+            <!-- 主題貼紙：由 JS 依照抽到的小確幸切換 -->
+            <img
+                id="themeSticker"
+                class="page3-theme-sticker"
+                src=""
+                alt=""
+                hidden
+            >
+
+            <!-- 農曆 -->
+            <div
+                id="lunarDate"
+                class="page3-left-date"
+            >
+                丙午年六月廿六
+            </div>
+
+            <!-- 國曆 -->
+            <div
+                id="solarDate"
+                class="page3-right-date"
+            >
+                二〇二六年九月
+            </div>
+
+            <!-- 英文月份 -->
+            <div
+                id="month"
+                class="page3-month"
+            >
+                September
+            </div>
+
+            <!-- 日期 -->
+            <div
+                id="day"
+                class="page3-day"
+            >
+                07
+            </div>
+
+            <!-- 抽到的小確幸 -->
+            <div
+                id="happyContent"
+                class="page3-happy-content"
+            >
+                今天會發生一件小小的好事
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

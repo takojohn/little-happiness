@@ -1,0 +1,722 @@
+
+/* ==================================================
+   天天小開心
+   style.css
+================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background-color: #f5f0e6;
+    font-family: "Noto Sans TC", sans-serif;
+}
+
+
+/* ==================================================
+   App
+================================================== */
+
+.app {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ==================================================
+   每一頁
+================================================== */
+
+.page {
+    display: none;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.page.active {
+    display: flex;
+}
+
+
+/* ==================================================
+   1080 × 1920 畫布
+================================================== */
+
+.design {
+    position: relative;
+
+    width: min(
+        100vw,
+        calc(100vh * 0.5625)
+    );
+
+    height: min(
+        100vh,
+        calc(100vw * 1.7777778)
+    );
+
+    aspect-ratio: 1080 / 1920;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+
+/* ==================================================
+   背景
+================================================== */
+
+.background {
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   第一頁：完整畫布 PNG 疊圖
+================================================== */
+
+.page1-design {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.page1-design .background {
+    z-index: 0;
+}
+
+
+/* 雲朵、太陽、NEXT 共用設定 */
+
+.page1-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.page1-design .page1-overlay {
+    display: block !important;
+}
+
+
+/* ==================================================
+   雲朵：左右卡卡搖晃
+================================================== */
+
+.cloud {
+    z-index: 5;
+    transform-origin: 32% 68%;
+
+    animation: cloudWiggle 3.2s ease-in-out infinite;
+}
+
+@keyframes cloudWiggle {
+    0%, 70%, 100% {
+        transform: rotate(0deg);
+    }
+
+    10% {
+        transform: rotate(-1.5deg);
+    }
+
+    20% {
+        transform: rotate(1.5deg);
+    }
+
+    30% {
+        transform: rotate(-1deg);
+    }
+
+    40% {
+        transform: rotate(1deg);
+    }
+
+    50% {
+        transform: rotate(0deg);
+    }
+}
+
+
+/* ==================================================
+   太陽：左右搖頭
+================================================== */
+
+.sun {
+    z-index: 6;
+    transform-origin: 80% 34%;
+
+    animation: sunWiggle 3.8s ease-in-out infinite;
+}
+
+@keyframes sunWiggle {
+    0%, 70%, 100% {
+        transform: rotate(0deg);
+    }
+
+    10% {
+        transform: rotate(2deg);
+    }
+
+    20% {
+        transform: rotate(-2deg);
+    }
+
+    30% {
+        transform: rotate(1.5deg);
+    }
+
+    40% {
+        transform: rotate(-1deg);
+    }
+
+    50% {
+        transform: rotate(0deg);
+    }
+}
+
+
+.page1-design .cloud {
+    z-index: 5;
+}
+
+.page1-design .sun {
+    z-index: 6;
+}
+
+.page1-design .next-image {
+    z-index: 10;
+}
+
+
+/* ==================================================
+   NEXT 點擊區域
+================================================== */
+
+.next-button {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    width: 35%;
+    height: 22%;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    background: transparent;
+
+    z-index: 20;
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.next-button:active {
+    transform: scale(0.97);
+}
+
+
+/* 清除 NEXT 多餘文字與箭頭 */
+
+#nextButton {
+    font-size: 0;
+    color: transparent;
+    background: transparent;
+}
+
+#nextButton::before,
+#nextButton::after {
+    content: none !important;
+    display: none !important;
+}
+
+#nextButton span {
+    display: none !important;
+}
+
+
+/* ==================================================
+   第二頁
+================================================== */
+
+.page2-design {
+    position: relative;
+}
+
+
+/* 第二頁標題 */
+
+.page2-design .page2-title {
+    position: absolute;
+    top: 35%;
+    left: 0;
+    width: 100%;
+
+    text-align: center;
+    color: #3f3a32;
+
+    z-index: 20;
+    pointer-events: none;
+}
+
+.page2-design .page2-title-en {
+    margin: 0;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.1;
+}
+
+.page2-design .page2-title-zh {
+    margin: 2px 0 0 0;
+
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+
+/* ==================================================
+   第二頁小確幸文字
+================================================== */
+
+.page2-design .slot-text {
+    position: absolute;
+
+    left: 15%;
+    top: 27%;
+
+    width: 75%;
+    height: 55%;
+
+    box-sizing: border-box;
+    padding: 5% 7%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transform: none;
+
+    text-align: center;
+    color: #ffffff;
+
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+
+    z-index: 20;
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   第二頁 CLICK 圖片
+================================================== */
+
+.page2-design .click-image {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    z-index: 10;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+
+/* ==================================================
+   第二頁 STOP 按鈕
+================================================== */
+
+.page2-design .stop-button {
+    position: absolute;
+
+    left: calc(50% + 170px);
+    bottom: calc(7% - 10px);
+
+    width: 32%;
+    height: 95px;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    z-index: 100;
+    cursor: pointer;
+    pointer-events: auto;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.page2-design .cloud-stop {
+    position: absolute;
+
+    left: 50%;
+    bottom: 0;
+
+    width: 100%;
+    height: auto;
+
+    transform: translateX(-50%);
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+.page2-design .stop-button span {
+    position: relative;
+    z-index: 2;
+    top: 5px;
+
+    color: white;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+}
+
+.page2-design .stop-button:hover {
+    transform:
+        translateX(-50%)
+        scale(1.05);
+}
+
+.page2-design .stop-button:active {
+    transform:
+        translateX(-50%)
+        scale(0.95);
+}
+
+
+
+/* ==================================================
+   第三頁
+================================================== */
+
+.page3-wrapper {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+}
+
+
+.page3-design {
+    position: relative;
+
+    width: min(
+        100vw,
+        calc(100vh * 0.5625)
+    );
+
+    height: min(
+        100vh,
+        calc(100vw * 1.7777778)
+    );
+
+    aspect-ratio: 1080 / 1920;
+
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+
+.page3-design .background {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+
+
+
+/* ========================================
+   第三頁｜主題貼紙
+======================================== */
+.page3-design .page3-theme-sticker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 5;
+    pointer-events: none;
+    user-select: none;
+}
+
+
+
+/* ==================================================
+   第三頁左右日期
+================================================== */
+
+.page3-left-date,
+.page3-right-date {
+    display: none;
+}
+
+
+/* ==================================================
+   英文月份
+================================================== */
+
+.page3-month {
+    position: absolute;
+
+    top: 23%;
+    left: 0;
+    width: 100%;
+
+    text-align: center;
+    color: #3f3a32;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 52px;
+    font-weight: 700;
+
+    line-height: 1;
+    white-space: nowrap;
+
+    z-index: 10;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+
+/* ==================================================
+   大日期
+================================================== */
+
+.page3-day {
+    position: absolute;
+
+    top: 35%;
+    left: 0;
+    width: 100%;
+
+    text-align: center;
+    color: #ed3345;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 175px;
+    font-weight: 800;
+
+    line-height: 0.9;
+    letter-spacing: -5px;
+
+    white-space: nowrap;
+
+    z-index: 10;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+
+/* ==================================================
+   第三頁小確幸
+================================================== */
+
+.page3-happy-content {
+    position: absolute;
+
+    top: 68.5%;
+    left: 5%;
+    width: 90%;
+
+    text-align: center;
+    color: #ed3345;
+
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 31px;
+    font-weight: 600;
+
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+
+    white-space: nowrap;
+
+    z-index: 10;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+
+/* ==================================================
+   手機版
+================================================== */
+
+@media (max-width: 600px) {
+
+    /* 第二頁標題 */
+
+    .page2-design .page2-title-en {
+        font-size: 22px;
+    }
+
+    .page2-design .page2-title-zh {
+        font-size: 20px;
+    }
+
+
+    /* 第二頁小確幸 */
+
+    .page2-design .slot-text {
+        font-size: 21px;
+        padding: 0 10px;
+    }
+
+
+    /* 第二頁 STOP 按鈕 */
+
+    .page2-design .stop-button {
+        left: calc(50% + 100px);
+        bottom: calc(7% - 10px);
+
+        width: 36%;
+        height: 105px;
+    }
+
+    .page2-design .stop-button span {
+        font-size: 24px;
+    }
+
+
+    /* 第三頁英文月份 */
+
+    .page3-month {
+        top: 23%;
+        font-size: 35px;
+    }
+
+
+    /* 第三頁日期 */
+
+    .page3-day {
+        top: 35%;
+        font-size: 125px;
+        letter-spacing: -3px;
+    }
+
+
+    /* 第三頁小確幸 */
+
+    .page3-happy-content {
+        top: 68.5%;
+        left: 5%;
+        width: 90%;
+
+        font-size: 22px;
+        line-height: 1.5;
+
+        white-space: normal;
+    }
+}
+
+
+/* ========================================
+   第三頁｜日期與小確幸文字調整
+======================================== */
+
+/* 英文月份：改成白色 */
+.page3-month {
+    color: #ffffff !important;
+}
+
+/* 大日期：改成白色，往上移一點 */
+.page3-day {
+    color: #ffffff !important;
+    top: 32% !important;
+}
+
+/* 小確幸文字：移到黑色手繪線的位置 */
+.page3-happy-content {
+    color: #2b211d !important;
+    font-size: 20px !important;
+
+    left: 50% !important;
+    top: 78% !important;
+
+    transform: translate(-50%, -50%) !important;
+
+    width: 82% !important;
+    text-align: center !important;
+    line-height: 1.3 !important;
+
+    white-space: normal !important;
+    z-index: 10;
+}
