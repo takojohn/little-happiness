@@ -706,7 +706,7 @@ body {
 /* 小確幸文字：移到黑色手繪線的位置 */
 .page3-happy-content {
     color: #2b211d !important;
-    font-size: 20px !important;
+    font-size: 20px;
 
     left: 50% !important;
     top: 78% !important;
@@ -718,6 +718,8 @@ body {
     line-height: 1.3 !important;
 
     white-space: nowrap !important;
+    overflow: visible !important;
+
     z-index: 10;
 }
 
