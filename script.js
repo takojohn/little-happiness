@@ -113,6 +113,7 @@ const day = document.getElementById("day");
 const happyContent = document.getElementById("happyContent");
 
 const sticker = document.getElementById("themeSticker");
+const againButton = document.getElementById("againButton");
 
 
 /* ========================================
@@ -121,6 +122,7 @@ const sticker = document.getElementById("themeSticker");
 
 let spinTimer = null;
 let slowTimer = null;
+let replayButtonTimer = null;
 
 let gameStarted = false;
 let gameStopped = false;
@@ -419,25 +421,27 @@ if (stopButton) {
                         clearInterval(slowTimer);
 
                         setTimeout(
-                            function () {
+    function () {
 
-                                // 顯示最後抽中的小確幸
-                                slotText.textContent =
-                                    selectedHappiness;
+        page2.classList.remove("active");
+        page3.classList.add("active");
 
-                                // 更新第三頁
-                                updatePage3();
+        // 每次進入第三頁，先隱藏按鈕
+        againButton.classList.remove("is-visible");
 
-                                // 切換至第三頁
-                                setTimeout(
-                                    function () {
+        // 三秒後顯示再抽一次
+        clearTimeout(replayButtonTimer);
 
-                                        page2.classList.remove("active");
-                                        page3.classList.add("active");
+        replayButtonTimer = setTimeout(
+            function () {
+                againButton.classList.add("is-visible");
+            },
+            3000
+        );
 
-                                    },
-                                    700
-                                );
+    },
+    700
+);
 
                             },
                             150
@@ -510,6 +514,37 @@ if (musicToggle && backgroundMusic) {
             musicToggle.setAttribute("aria-pressed", "false");
 
         }
+
+    });
+
+}
+/* ========================================
+   13. 再抽一次
+======================================== */
+
+if (againButton) {
+
+    againButton.addEventListener("click", function () {
+
+        // 清除可能尚未完成的計時器
+        clearInterval(spinTimer);
+        clearInterval(slowTimer);
+        clearTimeout(replayButtonTimer);
+
+        // 隱藏再抽一次按鈕
+        againButton.classList.remove("is-visible");
+
+        // 重設遊戲狀態
+        gameStarted = false;
+        gameStopped = false;
+        selectedHappiness = "";
+
+        // 回到第二頁
+        page3.classList.remove("active");
+        page2.classList.add("active");
+
+        // 重新開始輪播
+        startSlot();
 
     });
 
