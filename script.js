@@ -103,6 +103,7 @@ const page3 = document.getElementById("page3");
 
 const nextButton = document.getElementById("nextButton");
 const stopButton = document.getElementById("stopButton");
+
 const backgroundMusic = document.getElementById("backgroundMusic");
 const musicToggle = document.getElementById("musicToggle");
 
@@ -273,7 +274,9 @@ function showNextHappiness() {
         Math.random() * happinessList.length
     );
 
-    slotText.textContent = happinessList[randomIndex];
+    if (slotText) {
+        slotText.textContent = happinessList[randomIndex];
+    }
 }
 
 
@@ -289,12 +292,9 @@ function startSlot() {
 
     clearInterval(spinTimer);
 
-    spinTimer = setInterval(
-        function () {
-            showNextHappiness();
-        },
-        100
-    );
+    spinTimer = setInterval(function () {
+        showNextHappiness();
+    }, 100);
 }
 
 
@@ -361,19 +361,17 @@ function updatePage3() {
    9. 第一頁 NEXT 按鈕
 ======================================== */
 
-if (nextButton) {
+if (nextButton && page1 && page2) {
 
-    nextButton.addEventListener(
-        "click",
-        function () {
+    nextButton.addEventListener("click", function () {
 
-            page1.classList.remove("active");
-            page2.classList.add("active");
+        page1.classList.remove("active");
+        page2.classList.add("active");
 
-            startSlot();
+        startSlot();
 
-        }
-    );
+    });
+
 }
 
 
@@ -381,78 +379,81 @@ if (nextButton) {
    10. 第二頁 STOP 按鈕
 ======================================== */
 
-if (stopButton) {
+if (stopButton && page2 && page3) {
 
-    stopButton.addEventListener(
-        "click",
-        function () {
+    stopButton.addEventListener("click", function () {
 
-            if (gameStopped) {
-                return;
-            }
+        if (gameStopped) {
+            return;
+        }
 
-            gameStopped = true;
+        gameStopped = true;
 
-            clearInterval(spinTimer);
+        clearInterval(spinTimer);
 
-            // 隨機抽取最後的小確幸
-            const randomIndex = Math.floor(
-                Math.random() * happinessList.length
-            );
-
-            selectedHappiness =
-                happinessList[randomIndex];
-
-            // 減速效果
-            let slowCount = 0;
-            const slowTotal = 6;
-
-            clearInterval(slowTimer);
-
-            slowTimer = setInterval(
-                function () {
-
-                    showNextHappiness();
-
-                    slowCount++;
-
-                    if (slowCount >= slowTotal) {
-
-                        clearInterval(slowTimer);
-
-                        setTimeout(
-    function () {
-
-        page2.classList.remove("active");
-        page3.classList.add("active");
-
-        // 每次進入第三頁，先隱藏按鈕
-        againButton.classList.remove("is-visible");
-
-        // 三秒後顯示再抽一次
-        clearTimeout(replayButtonTimer);
-
-        replayButtonTimer = setTimeout(
-            function () {
-                againButton.classList.add("is-visible");
-            },
-            3000
+        // 隨機抽取最後的小確幸
+        const randomIndex = Math.floor(
+            Math.random() * happinessList.length
         );
 
-    },
-    700
-);
+        selectedHappiness = happinessList[randomIndex];
 
-                            },
-                            150
-                        );
+        // 減速效果
+        let slowCount = 0;
+        const slowTotal = 6;
+
+        clearInterval(slowTimer);
+
+        slowTimer = setInterval(function () {
+
+            showNextHappiness();
+
+            slowCount++;
+
+            if (slowCount >= slowTotal) {
+
+                clearInterval(slowTimer);
+
+                setTimeout(function () {
+
+                    // 顯示最後抽中的小確幸
+                    if (slotText) {
+                        slotText.textContent = selectedHappiness;
                     }
 
-                },
-                180
-            );
-        }
-    );
+                    // 更新第三頁
+                    updatePage3();
+
+                    // 切換至第三頁
+                    setTimeout(function () {
+
+                        page2.classList.remove("active");
+                        page3.classList.add("active");
+
+                        // 每次進入第三頁，先隱藏按鈕
+                        if (againButton) {
+
+                            againButton.classList.remove("is-visible");
+
+                            clearTimeout(replayButtonTimer);
+
+                            // 三秒後顯示再抽一次
+                            replayButtonTimer = setTimeout(function () {
+                                againButton.classList.add("is-visible");
+                            }, 3000);
+
+                        }
+
+                    }, 700);
+
+                }, 150);
+
+            }
+
+        }, 180);
+
+    });
+
 }
 
 
@@ -480,6 +481,7 @@ if (stopButton) {
     }
 
 })();
+
 
 /* ========================================
    12. 背景音樂控制
@@ -518,11 +520,13 @@ if (musicToggle && backgroundMusic) {
     });
 
 }
+
+
 /* ========================================
    13. 再抽一次
 ======================================== */
 
-if (againButton) {
+if (againButton && page2 && page3) {
 
     againButton.addEventListener("click", function () {
 
