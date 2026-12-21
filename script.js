@@ -301,6 +301,7 @@ function startSlot() {
    8. 第三頁日期與內容更新
 ======================================== */
 
+
 function updatePage3() {
     const today = new Date();
 
@@ -317,9 +318,32 @@ function updatePage3() {
         day.textContent = String(today.getDate()).padStart(2, "0");
     }
 
-    // 小確幸文字
+    // 小確幸文字：依照長度自動縮小
     if (happyContent) {
         happyContent.textContent = selectedHappiness;
+
+        const baseSize = 20;
+        const minSize = 14;
+
+        happyContent.style.fontSize = baseSize + "px";
+        happyContent.style.whiteSpace = "nowrap";
+
+        // 先恢復原始大小，再測量文字寬度
+        while (
+            happyContent.scrollWidth > happyContent.clientWidth &&
+            parseFloat(happyContent.style.fontSize) > minSize
+        ) {
+            const currentSize = parseFloat(happyContent.style.fontSize);
+            happyContent.style.fontSize = Math.max(
+                minSize,
+                currentSize - 1
+            ) + "px";
+        }
+
+        // 如果縮到最小仍然太長，就自動換行
+        if (happyContent.scrollWidth > happyContent.clientWidth) {
+            happyContent.style.whiteSpace = "normal";
+        }
     }
 
     // 主題貼紙
@@ -340,7 +364,6 @@ function updatePage3() {
         }
     }
 }
-
 
 /* ========================================
    9. 第一頁 NEXT 按鈕
