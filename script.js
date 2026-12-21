@@ -318,33 +318,31 @@ function updatePage3() {
         day.textContent = String(today.getDate()).padStart(2, "0");
     }
 
-    // 小確幸文字：依照長度自動縮小
-    if (happyContent) {
-        happyContent.textContent = selectedHappiness;
+   
+// 小確幸文字：超出黑線範圍就自動縮小
+if (happyContent) {
+    happyContent.textContent = selectedHappiness;
 
-        const baseSize = 20;
-        const minSize = 14;
+    const baseSize = 20;
+    const minSize = 8;
 
-        happyContent.style.fontSize = baseSize + "px";
-        happyContent.style.whiteSpace = "nowrap";
+    happyContent.style.whiteSpace = "nowrap";
+    happyContent.style.fontSize = baseSize + "px";
 
-        // 先恢復原始大小，再測量文字寬度
+    // 等瀏覽器完成文字排版後，再測量實際寬度
+    requestAnimationFrame(function () {
+        const availableWidth = happyContent.clientWidth;
+        let currentSize = baseSize;
+
         while (
-            happyContent.scrollWidth > happyContent.clientWidth &&
-            parseFloat(happyContent.style.fontSize) > minSize
+            happyContent.scrollWidth > availableWidth &&
+            currentSize > minSize
         ) {
-            const currentSize = parseFloat(happyContent.style.fontSize);
-            happyContent.style.fontSize = Math.max(
-                minSize,
-                currentSize - 1
-            ) + "px";
+            currentSize -= 1;
+            happyContent.style.fontSize = currentSize + "px";
         }
-
-        // 如果縮到最小仍然太長，就自動換行
-        if (happyContent.scrollWidth > happyContent.clientWidth) {
-            happyContent.style.whiteSpace = "normal";
-        }
-    }
+    });
+}
 
     // 主題貼紙
     if (sticker) {
