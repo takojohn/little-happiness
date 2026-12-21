@@ -24,8 +24,14 @@
     <script src="script.js" defer></script>
 </head>
 
-
 <body>
+
+<audio
+    id="backgroundMusic"
+    src="music/World Wide Whistle.mp3"
+    loop
+    preload="auto"
+></audio>
 
 <div class="app">
 
@@ -52,10 +58,11 @@
         >
 
         <!-- 太陽：完整畫布透明 PNG -->
-        <img
-            src="images/sun.png"
-            class="page1-overlay sun"
-            alt=""
+       <img
+           src="images/sun.png"
+           class="page1-overlay sun"
+           alt=""
+        >
 
 
         <!-- NEXT：完整畫布透明 PNG -->
@@ -72,6 +79,14 @@
             type="button"
             aria-label="Next"
         ></button>
+        
+        <button
+    id="musicToggle"
+    class="music-toggle"
+    type="button"
+    aria-label="播放背景音樂"
+    aria-pressed="false"
+>♫</button>
 
     </div>
 
