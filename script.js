@@ -103,9 +103,7 @@ const page3 = document.getElementById("page3");
 
 const nextButton = document.getElementById("nextButton");
 const stopButton = document.getElementById("stopButton");
-
-const backgroundMusic = document.getElementById("backgroundMusic");
-const musicToggle = document.getElementById("musicToggle");
+const againButton = document.getElementById("againButton");
 
 const slotText = document.getElementById("slotText");
 
@@ -114,7 +112,9 @@ const day = document.getElementById("day");
 const happyContent = document.getElementById("happyContent");
 
 const sticker = document.getElementById("themeSticker");
-const againButton = document.getElementById("againButton");
+
+const backgroundMusic = document.getElementById("backgroundMusic");
+const musicToggle = document.getElementById("musicToggle");
 
 
 /* ========================================
@@ -269,7 +269,6 @@ const specialHappiness = [
 
 // 顯示下一個隨機小確幸
 function showNextHappiness() {
-
     const randomIndex = Math.floor(
         Math.random() * happinessList.length
     );
@@ -282,7 +281,6 @@ function showNextHappiness() {
 
 // 開始輪播
 function startSlot() {
-
     if (gameStarted) {
         return;
     }
@@ -291,6 +289,7 @@ function startSlot() {
     gameStopped = false;
 
     clearInterval(spinTimer);
+    clearInterval(slowTimer);
 
     spinTimer = setInterval(function () {
         showNextHappiness();
@@ -300,11 +299,9 @@ function startSlot() {
 
 /* ========================================
    8. 第三頁日期與內容更新
-   只保留英文月份＋大日期
 ======================================== */
 
 function updatePage3() {
-
     const today = new Date();
 
     // 英文月份
@@ -317,40 +314,28 @@ function updatePage3() {
 
     // 大日期數字
     if (day) {
-        day.textContent = String(
-            today.getDate()
-        ).padStart(2, "0");
+        day.textContent = String(today.getDate()).padStart(2, "0");
     }
 
     // 小確幸文字
-    if (happyContent && selectedHappiness) {
+    if (happyContent) {
         happyContent.textContent = selectedHappiness;
     }
 
     // 主題貼紙
     if (sticker) {
-
-        // 特殊項目：只顯示背景，不顯示貼紙
         if (specialHappiness.includes(selectedHappiness)) {
-
             sticker.hidden = true;
             sticker.removeAttribute("src");
-
         } else {
-
-            const stickerFile =
-                happinessThemeMap.get(selectedHappiness);
+            const stickerFile = happinessThemeMap.get(selectedHappiness);
 
             if (stickerFile) {
-
                 sticker.src = "images/" + stickerFile;
                 sticker.hidden = false;
-
             } else {
-
                 sticker.hidden = true;
                 sticker.removeAttribute("src");
-
             }
         }
     }
@@ -362,16 +347,12 @@ function updatePage3() {
 ======================================== */
 
 if (nextButton && page1 && page2) {
-
     nextButton.addEventListener("click", function () {
-
         page1.classList.remove("active");
         page2.classList.add("active");
 
         startSlot();
-
     });
-
 }
 
 
@@ -380,16 +361,17 @@ if (nextButton && page1 && page2) {
 ======================================== */
 
 if (stopButton && page2 && page3) {
-
     stopButton.addEventListener("click", function () {
-
-        if (gameStopped) {
+        // 避免重複按 STOP
+        if (gameStopped || !gameStarted) {
             return;
         }
 
         gameStopped = true;
+        gameStarted = false;
 
         clearInterval(spinTimer);
+        clearInterval(slowTimer);
 
         // 隨機抽取最後的小確幸
         const randomIndex = Math.floor(
@@ -402,20 +384,16 @@ if (stopButton && page2 && page3) {
         let slowCount = 0;
         const slowTotal = 6;
 
-        clearInterval(slowTimer);
-
         slowTimer = setInterval(function () {
-
             showNextHappiness();
 
             slowCount++;
 
             if (slowCount >= slowTotal) {
-
                 clearInterval(slowTimer);
+                slowTimer = null;
 
                 setTimeout(function () {
-
                     // 顯示最後抽中的小確幸
                     if (slotText) {
                         slotText.textContent = selectedHappiness;
@@ -426,13 +404,11 @@ if (stopButton && page2 && page3) {
 
                     // 切換至第三頁
                     setTimeout(function () {
-
                         page2.classList.remove("active");
                         page3.classList.add("active");
 
-                        // 每次進入第三頁，先隱藏按鈕
+                        // 先隱藏再抽一次按鈕
                         if (againButton) {
-
                             againButton.classList.remove("is-visible");
 
                             clearTimeout(replayButtonTimer);
@@ -441,96 +417,22 @@ if (stopButton && page2 && page3) {
                             replayButtonTimer = setTimeout(function () {
                                 againButton.classList.add("is-visible");
                             }, 3000);
-
                         }
-
                     }, 700);
-
                 }, 150);
-
             }
-
         }, 180);
-
     });
-
 }
 
 
 /* ========================================
-   11. 初始化
-======================================== */
-
-// 頁面載入時先更新日期
-// 不會提前切換頁面，也不會啟動抽取
-(function initializePage() {
-
-    const today = new Date();
-
-    if (month) {
-        month.textContent = today.toLocaleDateString(
-            "en",
-            { month: "long" }
-        );
-    }
-
-    if (day) {
-        day.textContent = String(
-            today.getDate()
-        ).padStart(2, "0");
-    }
-
-})();
-
-
-/* ========================================
-   12. 背景音樂控制
-======================================== */
-
-if (musicToggle && backgroundMusic) {
-
-    musicToggle.addEventListener("click", async function () {
-
-        if (backgroundMusic.paused) {
-
-            try {
-
-                await backgroundMusic.play();
-
-                musicToggle.classList.add("is-playing");
-                musicToggle.setAttribute("aria-label", "暫停背景音樂");
-                musicToggle.setAttribute("aria-pressed", "true");
-
-            } catch (error) {
-
-                console.error("背景音樂播放失敗：", error);
-
-            }
-
-        } else {
-
-            backgroundMusic.pause();
-
-            musicToggle.classList.remove("is-playing");
-            musicToggle.setAttribute("aria-label", "播放背景音樂");
-            musicToggle.setAttribute("aria-pressed", "false");
-
-        }
-
-    });
-
-}
-
-
-/* ========================================
-   13. 再抽一次
+   11. 第三頁 AGAIN 按鈕
 ======================================== */
 
 if (againButton && page2 && page3) {
-
     againButton.addEventListener("click", function () {
-
-        // 清除可能尚未完成的計時器
+        // 清除所有計時器
         clearInterval(spinTimer);
         clearInterval(slowTimer);
         clearTimeout(replayButtonTimer);
@@ -549,7 +451,53 @@ if (againButton && page2 && page3) {
 
         // 重新開始輪播
         startSlot();
-
     });
-
 }
+
+
+/* ========================================
+   12. 背景音樂播放／暫停
+======================================== */
+
+if (musicToggle && backgroundMusic) {
+    musicToggle.addEventListener("click", async function () {
+        if (backgroundMusic.paused) {
+            try {
+                await backgroundMusic.play();
+
+                musicToggle.classList.add("is-playing");
+                musicToggle.setAttribute("aria-label", "暫停背景音樂");
+                musicToggle.setAttribute("aria-pressed", "true");
+            } catch (error) {
+                console.error("背景音樂播放失敗：", error);
+            }
+        } else {
+            backgroundMusic.pause();
+
+            musicToggle.classList.remove("is-playing");
+            musicToggle.setAttribute("aria-label", "播放背景音樂");
+            musicToggle.setAttribute("aria-pressed", "false");
+        }
+    });
+}
+
+
+/* ========================================
+   13. 初始化
+======================================== */
+
+// 頁面載入時先更新日期
+(function initializePage() {
+    const today = new Date();
+
+    if (month) {
+        month.textContent = today.toLocaleDateString(
+            "en",
+            { month: "long" }
+        );
+    }
+
+    if (day) {
+        day.textContent = String(today.getDate()).padStart(2, "0");
+    }
+})();
