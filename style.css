@@ -775,7 +775,7 @@ body {
     left: 50%;
     bottom: 6%;
     transform: translateX(-50%);
-    width: 90%;
+    width: 30%;
     padding: 0;
     border: none;
     background: transparent;
@@ -790,8 +790,16 @@ body {
     display: block;
     width: 100%;
     height: auto;
-    transform: scale(1.5);
-    transform-origin: center center;
+    transform: none;
+}
+
+.again-button.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.again-button:active {
+    transform: translateX(-50%) scale(0.95);
 }
 
 .again-button.is-visible {
