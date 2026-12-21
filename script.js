@@ -103,6 +103,8 @@ const page3 = document.getElementById("page3");
 
 const nextButton = document.getElementById("nextButton");
 const stopButton = document.getElementById("stopButton");
+const backgroundMusic = document.getElementById("backgroundMusic");
+const musicToggle = document.getElementById("musicToggle");
 
 const slotText = document.getElementById("slotText");
 
@@ -474,3 +476,41 @@ if (stopButton) {
     }
 
 })();
+
+/* ========================================
+   12. 背景音樂控制
+======================================== */
+
+if (musicToggle && backgroundMusic) {
+
+    musicToggle.addEventListener("click", async function () {
+
+        if (backgroundMusic.paused) {
+
+            try {
+
+                await backgroundMusic.play();
+
+                musicToggle.classList.add("is-playing");
+                musicToggle.setAttribute("aria-label", "暫停背景音樂");
+                musicToggle.setAttribute("aria-pressed", "true");
+
+            } catch (error) {
+
+                console.error("背景音樂播放失敗：", error);
+
+            }
+
+        } else {
+
+            backgroundMusic.pause();
+
+            musicToggle.classList.remove("is-playing");
+            musicToggle.setAttribute("aria-label", "播放背景音樂");
+            musicToggle.setAttribute("aria-pressed", "false");
+
+        }
+
+    });
+
+}
