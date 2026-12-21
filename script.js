@@ -319,30 +319,47 @@ function updatePage3() {
     }
 
    
-// 小確幸文字：超出黑線範圍就自動縮小
-if (happyContent) {
-    happyContent.textContent = selectedHappiness;
 
-    const baseSize = 20;
-    const minSize = 8;
+    // 小確幸文字：測量實際文字寬度，超出就自動縮小
+    if (happyContent) {
+        happyContent.textContent = selectedHappiness;
 
-    happyContent.style.whiteSpace = "nowrap";
-    happyContent.style.fontSize = baseSize + "px";
+        const baseSize = 20;
+        const minSize = 8;
 
-    // 等瀏覽器完成文字排版後，再測量實際寬度
-    requestAnimationFrame(function () {
-        const availableWidth = happyContent.clientWidth;
-        let currentSize = baseSize;
+        happyContent.style.whiteSpace = "nowrap";
+        happyContent.style.fontSize = baseSize + "px";
 
-        while (
-            happyContent.scrollWidth > availableWidth &&
-            currentSize > minSize
-        ) {
-            currentSize -= 1;
-            happyContent.style.fontSize = currentSize + "px";
-        }
-    });
-}
+        requestAnimationFrame(function () {
+            let currentSize = baseSize;
+
+            // 建立文字測量工具
+            const range = document.createRange();
+            range.selectNodeContents(happyContent);
+
+            // 取得文字實際寬度
+            let textWidth = range.getBoundingClientRect().width;
+            const availableWidth = happyContent.clientWidth;
+
+            // 超出容器就逐步縮小
+            while (
+                textWidth > availableWidth &&
+                currentSize > minSize
+            ) {
+                currentSize -= 0.5;
+                happyContent.style.fontSize = currentSize + "px";
+
+                textWidth = range.getBoundingClientRect().width;
+            }
+
+            console.log(
+                "文字寬度：", textWidth,
+                "可用寬度：", availableWidth,
+                "最後字體大小：", currentSize
+            );
+        });
+    }
+
 
     // 主題貼紙
     if (sticker) {
