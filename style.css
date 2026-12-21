@@ -720,3 +720,48 @@ body {
     white-space: normal !important;
     z-index: 10;
 }
+
+
+/* ========================================
+   第一頁｜背景音樂開關
+======================================== */
+
+.music-toggle {
+    position: absolute;
+    top: 3%;
+    right: 4%;
+
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1.5px solid #8b735e;
+    border-radius: 50%;
+
+    background: rgba(250, 246, 235, 0.92);
+    color: #80664f;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+
+    cursor: pointer;
+    z-index: 30;
+
+    box-shadow: 0 2px 6px rgba(70, 50, 30, 0.12);
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.music-toggle.is-playing {
+    background: #80664f;
+    color: #fffaf0;
+}
+
+.music-toggle:active {
+    transform: scale(0.92);
+}
+
