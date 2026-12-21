@@ -765,3 +765,45 @@ body {
     transform: scale(0.92);
 }
 
+
+/* ========================================
+   第三頁｜再抽一次按鈕
+======================================== */
+
+.again-button {
+    position: absolute;
+
+    left: 50%;
+    bottom: 3%;
+    transform: translateX(-50%);
+
+    width: 35%;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    z-index: 30;
+    cursor: pointer;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.7s ease;
+}
+
+.again-button img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.again-button.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.again-button:active {
+    transform: translateX(-50%) scale(0.95);
+}
+
